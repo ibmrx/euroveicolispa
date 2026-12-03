@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Euroveicoli S.p.A. — Ricambi per veicoli industriali, lubrificanti e attrezzature</title>
+  <meta name="description" content="Distributore di ricambi originali e aftermarket, lubrificanti e attrezzature per veicoli industriali. Consegne rapide in Italia e Europa. CRIBIS Prime Company." />
+  <link rel="icon" type="image/png" href="https://uploads.onecompiler.io/437muad7y/1796331098182/progress.png-modified.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Euroveicoli S.p.A. — Ricambi per veicoli industriali" />
+  <meta property="og:description" content="Ricambi originali e aftermarket, lubrificanti e attrezzature per officine, flotte e negozi. Consegne rapide in Italia e Europa." />
+  <meta property="og:url" content="https://www.euroveicolispa.it/" />
+  <!-- REPLACE WITH REAL OG IMAGE (1200x630) -->
+  <meta property="og:image" content="https://images.unsplash.com/photo-1586191582151-f73872dfd183?w=1200&h=630&fit=crop" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Euroveicoli Home">
+        <img src="https://www.euroveicolispa.it/wp-content/uploads/2022/03/logo.svg" alt="Euroveicoli S.p.A." />
+      </a>
+
+      <nav class="nav" aria-label="Navigazione principale">
+        <a href="#prodotti">Prodotti</a>
+        <a href="#servizi">Servizi</a>
+        <a href="#azienda">Azienda</a>
+        <a href="#sedi">Sedi</a>
+        <a href="#news">News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-toggle" id="searchToggle" aria-label="Cerca nel catalogo B2B">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+        <a href="http://5.62.74.163/boa/login.php4" class="btn btn-outline">Accedi B2B</a>
+        <a href="tel:0815227000" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Chiama ora
+        </a>
+        <button class="mobile-toggle" aria-label="Apri menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════ MOBILE DRAWER ═══════════════ -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-header">
+      <img src="https://www.euroveicolispa.it/wp-content/uploads/2022/03/logo.svg" alt="Euroveicoli" />
+      <button class="drawer-close" id="drawerClose" aria-label="Chiudi menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav>
+      <a href="#prodotti">Prodotti</a>
+      <a href="#servizi">Servizi</a>
+      <a href="#azienda">Azienda</a>
+      <a href="#sedi">Sedi</a>
+      <a href="#news">News</a>
+    </nav>
+    <div class="drawer-cta">
+      <a href="tel:0815227000" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Napoli: 081 522 7000
+      </a>
+      <a href="tel:07751442631" class="btn btn-outline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Frosinone: 0775 144 2631
+      </a>
+      <a href="http://5.62.74.163/boa/login.php4" class="btn btn-dark">Accedi B2B</a>
+    </div>
+  </div>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          CRIBIS Prime Company — 7% delle imprese italiane
+        </div>
+        <h1>Ricambi per veicoli industriali,<br /><span>lubrificanti e attrezzature.</span></h1>
+        <p>Consegne rapide in tutta Italia e Europa. Prezzi competitivi, packaging sicuro e resi garantiti per officine, flotte e negozi.</p>
+        <div class="hero-actions">
+          <a href="#prodotti" class="btn btn-primary">
+            Scopri i prodotti
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="http://5.62.74.163/boa/login.php4" class="btn btn-ghost" style="color:#fff;border:1.5px solid rgba(255,255,255,.3);">
+            Accedi al B2B
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M13.8 12H3"/></svg>
+          </a>
+        </div>
+        <div class="trust-bar">
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            CRIBIS Prime Company
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            50+ anni di attività
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            4 sedi in Italia
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            50.000+ referenze
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PERSONA SELECTOR ═══════════════ -->
+  <section class="section" id="azienda">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Per chi lavori?</span>
+        <h2>Soluzioni su misura per il tuo business</h2>
+        <p>Che tu gestisca un'officina, una flotta o un negozio di ricambi, abbiamo ciò che serve.</p>
+      </div>
+      <div class="persona-grid">
+        <a href="aftermarket-parts.html" class="persona-card">
+          <div class="persona-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3>Officina</h3>
+          <p>Ricambi aftermarket e originali, attrezzatura professionale e supporto tecnico per la tua officina.</p>
+          <span class="persona-link">Scopri di più <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a href="aftermarket-parts.html" class="persona-card">
+          <div class="persona-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h3>Flotta</h3>
+          <p>Gestione ricambi per flotte aziendali, con consegne programmate e condizioni dedicate.</p>
+          <span class="persona-link">Scopri di più <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a href="aftermarket-parts.html" class="persona-card">
+          <div class="persona-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
+          </div>
+          <h3>Negozio</h3>
+          <p>Assortimento completo di ricambi e lubrificanti per rivenditori, con prezzi all'ingrosso.</p>
+          <span class="persona-link">Scopri di più <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PRODUCT CATEGORIES ═══════════════ -->
+  <section class="section section-alt" id="prodotti">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Catalogo</span>
+        <h2>I nostri prodotti</h2>
+        <p>Oltre 50.000 referenze disponibili tra ricambi, lubrificanti e attrezzature.</p>
+      </div>
+      <div class="category-grid">
+        <a href="aftermarket-parts.html" class="category-card">
+          <div class="category-img">
+            <!-- REPLACE WITH REAL PRODUCT PHOTO -->
+            <img src="https://images.unsplash.com/photo-1586191582151-f73872dfd183?w=600&h=400&fit=crop" alt="Ricambi Aftermarket" loading="lazy" />
+            <span class="category-count">50.000+</span>
+          </div>
+          <div class="category-body">
+            <h3>Ricambi Aftermarket</h3>
+            <p>Freni, filtri, sospensioni, motore, trasmissione e molto altro.</p>
+          </div>
+        </a>
+        <a href="lubricants-chemicals.html" class="category-card">
+          <div class="category-img">
+            <!-- REPLACE WITH REAL PRODUCT PHOTO -->
+            <img src="https://images.unsplash.com/photo-1635439283798-7f44e7a8a9c9?w=600&h=400&fit=crop" alt="Lubrificanti e Chimici" loading="lazy" />
+            <span class="category-count">Distributore Tamoil</span>
+          </div>
+          <div class="category-body">
+            <h3>Lubrificanti e Chimici</h3>
+            <p>Oli motore, fluidi idraulici, antigelo e prodotti chimici professionali.</p>
+          </div>
+        </a>
+        <a href="equipment-assistance.html" class="category-card">
+          <div class="category-img">
+            <!-- REPLACE WITH REAL PRODUCT PHOTO -->
+            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&h=400&fit=crop" alt="Attrezzatura e Servizio" loading="lazy" />
+            <span class="category-count">Distributore JALTEST</span>
+          </div>
+          <div class="category-body">
+            <h3>Attrezzatura e Servizio</h3>
+            <p>Utensili, banchi da lavoro, diagnostic tools e attrezzatura da officina.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ BRAND CLOUD ═══════════════ -->
+  <section class="section" id="servizi">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Marche</span>
+        <h2>Cerca per marca</h2>
+        <p>Lavoriamo con i principali produttori del settore automotive e industriale.</p>
+      </div>
+      <div class="brand-cloud">
+        <span class="brand-chip">KNORR-BREMSE</span>
+        <span class="brand-chip">WABCO</span>
+        <span class="brand-chip">HALDEX</span>
+        <span class="brand-chip">ZF</span>
+        <span class="brand-chip">SACHS</span>
+        <span class="brand-chip">TRW</span>
+        <span class="brand-chip">LEMFORDER</span>
+        <span class="brand-chip">BOSCH</span>
+        <span class="brand-chip">MAHLE</span>
+        <span class="brand-chip">CONTINENTAL</span>
+        <span class="brand-chip">FERODO</span>
+        <span class="brand-chip">JOST</span>
+        <span class="brand-chip">MERITOR</span>
+        <span class="brand-chip">MONROE</span>
+        <span class="brand-chip">SKF</span>
+        <span class="brand-chip">SAF-HOLLAND</span>
+        <span class="brand-chip">BREMBO</span>
+        <span class="brand-chip">GATES</span>
+        <span class="brand-chip">DAYCO</span>
+        <span class="brand-chip">HELLA</span>
+        <span class="brand-chip">DENSO</span>
+        <span class="brand-chip">GARRETT</span>
+        <span class="brand-chip">PETRONAS</span>
+        <span class="brand-chip">TAMOIL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CTA BANNER ═══════════════ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h3>Hai bisogno di assistenza?</h3>
+          <p>Contattaci direttamente per informazioni su prodotti, disponibilità e condizioni dedicate.</p>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="tel:0815227000" class="btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            081 522 7000
+          </a>
+          <a href="mailto:info@euroveicolispa.it" class="btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+            Scrivici
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ TRUST ═══════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Perché sceglierci</span>
+        <h2>Un partner affidabile</h2>
+        <p>Da oltre 50 anni al servizio delle imprese italiane ed europee.</p>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-card">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h4>CRIBIS Prime Company</h4>
+          <p>Certificazione di affidabilità commerciale</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h4>Consegne rapide</h4>
+          <p>Spedizioni garantite in Italia e Europa</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+          </div>
+          <h4>Packaging sicuro</h4>
+          <p>Imballaggi studiati per proteggere ogni articolo</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v6a2 2 0 01-2 2H6a2 2 0 01-2-2v-6M12 15V3M8 7l4-4 4 4"/></svg>
+          </div>
+          <h4>Resi garantiti</h4>
+          <p>Procedure di reso semplici e veloci</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ BRANCHES ═══════════════ -->
+  <section class="section section-alt" id="sedi">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Rete</span>
+        <h2>Le nostre sedi</h2>
+        <p>Quattro punti di riferimento in Italia per servirti al meglio.</p>
+      </div>
+      <div class="branch-layout">
+        <div class="branch-list">
+          <!-- HQ NAPOLI -->
+          <div class="branch-item active" data-coords="41.6582806,13.3198465">
+            <h4>Sede Centrale <span class="branch-tag">HQ</span></h4>
+            <p>Via Salice, 22/24 — 80013 Casalnuovo di Napoli (NA)</p>
+            <div class="branch-hours">
+              <strong>Lun–Ven:</strong> 08:30–13:30 / 14:30–18:30<br />
+              <strong>Sab:</strong> 08:30–13:00 · <strong>Dom:</strong> Chiuso
+            </div>
+            <div class="branch-actions">
+              <a href="tel:0815227000">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                081 522 7000
+              </a>
+              <a href="mailto:info@euroveicolispa.it">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                info@euroveicolispa.it
+              </a>
+              <a href="https://www.google.com/maps/place/Euroveicoli+S.p.a./@41.6575898,13.3192039,16.39z" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Indicazioni
+              </a>
+            </div>
+          </div>
+
+          <!-- FROSINONE -->
+          <div class="branch-item" data-coords="41.7286,13.3431">
+            <h4>Filiale Frosinone</h4>
+            <p>Via Fontana S. Pietro — 03011 Alatri (FR)</p>
+            <div class="branch-actions">
+              <a href="tel:07751442631">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                0775 144 2631
+              </a>
+              <a href="mailto:frosinone@euroveicolispa.it">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                frosinone@euroveicolispa.it
+              </a>
+            </div>
+          </div>
+
+          <!-- PAGANI -->
+          <div class="branch-item" data-coords="40.7421,14.6146">
+            <h4>Filiale Pagani</h4>
+            <p>Via Nazionale — 84016 Pagani (SA)</p>
+            <div class="branch-actions">
+              <a href="tel:08117868255">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                081 178 68255
+              </a>
+              <a href="mailto:pagani@euroveicolispa.it">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                pagani@euroveicolispa.it
+              </a>
+            </div>
+          </div>
+
+          <!-- TORINO EXPORT -->
+          <div class="branch-item" data-coords="45.0703,7.6869">
+            <h4>Centro Logistico Export</h4>
+            <p>Strada Settimo, 399/11 — 10156 Torino (TO)</p>
+            <div class="branch-actions">
+              <a href="tel:3481646257">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                348 164 6257
+              </a>
+              <a href="mailto:export@euroveicolispa.it">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                export@euroveicolispa.it
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div id="map" aria-label="Mappa delle sedi Euroveicoli"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ NEWS ═══════════════ -->
+  <section class="section" id="news">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Aggiornamenti</span>
+        <h2>News ed eventi</h2>
+        <p>Le ultime novità da Euroveicoli e dal mondo automotive.</p>
+      </div>
+      <div class="news-grid">
+        <a href="#" class="news-card">
+          <div class="news-img">
+            <!-- REPLACE WITH REAL NEWS PHOTO -->
+            <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&h=300&fit=crop" alt="Promozioni mensili" loading="lazy" />
+          </div>
+          <div class="news-body">
+            <span class="news-date">22 Maggio 2024</span>
+            <h3>Ogni mese, tantissimi articoli a prezzi SPECIALI</h3>
+            <p>Euroveicoli soddisfa ogni esigenza per la tua officina, flotta o negozio. Contattaci per scoprire le offerte in corso.</p>
+          </div>
+        </a>
+        <a href="#" class="news-card">
+          <div class="news-img">
+            <!-- REPLACE WITH REAL NEWS PHOTO -->
+            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&h=300&fit=crop" alt="CRIBIS Prime Company" loading="lazy" />
+          </div>
+          <div class="news-body">
+            <span class="news-date">4 Maggio 2022</span>
+            <h3>Euroveicoli riceve il CRIBIS Prime Company</h3>
+            <p>Riconoscimento assegnato solo al 7% delle oltre 6 milioni di imprese italiane.</p>
+          </div>
+        </a>
+        <a href="#" class="news-card">
+          <div class="news-img">
+            <!-- REPLACE WITH REAL NEWS PHOTO -->
+            <img src="https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?w=600&h=300&fit=crop" alt="Truck Company Group" loading="lazy" />
+          </div>
+          <div class="news-body">
+            <span class="news-date">4 Maggio 2022</span>
+            <h3>Truck Company Group nuovo socio di Groupauto Italia</h3>
+            <p>Dopo oltre 10 anni di cooperazione, si rinsalda il rapporto tra due player della distribuzione automotive.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="footer" id="contatti">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="https://www.euroveicolispa.it/wp-content/uploads/2022/03/logo.svg" alt="Euroveicoli S.p.A." />
+          <p>Da oltre 50 anni distributore di ricambi originali e aftermarket, lubrificanti e attrezzature per veicoli industriali.</p>
+        </div>
+        <div>
+          <h4>Prodotti</h4>
+          <ul>
+            <li><a href="aftermarket-parts.html">Ricambi Aftermarket</a></li>
+            <li><a href="lubricants-chemicals.html">Lubrificanti e Chimici</a></li>
+            <li><a href="equipment-assistance.html">Attrezzatura e Servizio</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Servizi</h4>
+          <ul>
+            <li><a href="http://5.62.74.163/boa/login.php4">E-commerce B2B</a></li>
+            <li><a href="#sedi">Le nostre sedi</a></li>
+            <li><a href="#news">News</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contatti</h4>
+          <ul class="footer-contact">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Via Salice, 22/24<br />80013 Casalnuovo di Napoli (NA)</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              <span>
+                <a href="tel:0815227000">081 522 7000</a> (Napoli)<br />
+                <a href="tel:07751442631">0775 144 2631</a> (Frosinone)
+              </span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+              <a href="mailto:info@euroveicolispa.it">info@euroveicolispa.it</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Euroveicoli S.p.A. — Tutti i diritti riservati.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════ STICKY MOBILE CTA ═══════════════ -->
+  <div class="mobile-sticky-cta">
+    <a href="tel:0815227000" class="btn btn-outline">Chiama</a>
+    <a href="http://5.62.74.163/boa/login.php4" class="btn btn-primary">Accedi B2B</a>
+  </div>
+
+  <!-- ═══════════════ SCRIPTS ═══════════════ -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    /* ── LEAFLET MAP ── */
+    (function () {
+      const mapEl = document.getElementById('map');
+      if (!mapEl) return;
+
+      const map = L.map('map', { scrollWheelZoom: false }).setView([41.6582806, 13.3198465], 7);
+      window._map = map;
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 19
+      }).addTo(map);
+
+      const branches = [
+        {
+          name: 'Sede Centrale — Casalnuovo di Napoli',
+          coords: [41.6582806, 13.3198465],
+          addr: 'Via Salice 22/24, 80013 Casalnuovo di Napoli (NA)',
+          phone: '081 522 7000'
+        },
+        {
+          name: 'Filiale Frosinone',
+          coords: [41.7286, 13.3431],
+          addr: 'Via Fontana S. Pietro, 03011 Alatri (FR)',
+          phone: '0775 144 2631'
+        },
+        {
+          name: 'Filiale Pagani',
+          coords: [40.7421, 14.6146],
+          addr: 'Via Nazionale, 84016 Pagani (SA)',
+          phone: '081 178 68255'
+        },
+        {
+          name: 'Centro Logistico Export — Torino',
+          coords: [45.0703, 7.6869],
+          addr: 'Strada Settimo 399/11, 10156 Torino (TO)',
+          phone: '348 164 6257'
+        }
+      ];
+
+      window._markers = {};
+
+      branches.forEach(b => {
+        const marker = L.marker(b.coords).addTo(map);
+        marker.bindPopup(
+          '<strong>' + b.name + '</strong><br>' +
+          b.addr + '<br>' +
+          '<a href="tel:' + b.phone.replace(/\s/g, '') + '">' + b.phone + '</a>'
+        );
+        window._markers[b.coords.join(',')] = marker;
+      });
+
+      // Fit all markers
+      const group = L.featureGroup(Object.values(window._markers));
+      map.fitBounds(group.getBounds().pad(0.2));
+
+      // Fix map size on load (common Leaflet issue)
+      setTimeout(() => map.invalidateSize(), 200);
+    })();
+  </script>
+</body>
+</html>
