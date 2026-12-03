@@ -504,9 +504,30 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 #map {
   height: 480px;
+  width: 100%;
+  max-width: 100%;
   border-radius: var(--radius);
   border: 1.5px solid var(--gray-100);
   background: var(--blue-light);
+  position: relative;
+  z-index: 1; /* Keeps map below the sticky header */
+  overflow: hidden; /* Forces tiles to stay inside the box */
+}
+
+/* Fix the grid so the map doesn't overflow its column */
+.branch-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 40px;
+  align-items: start;
+  overflow: hidden; /* Prevents children from breaking out */
+}
+
+/* Ensure Leaflet tiles don't break the container */
+.leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 1;
 }
 
 /* ── NEWS ── */
